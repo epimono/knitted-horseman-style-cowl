@@ -1,0 +1,176 @@
+% Horseman-inspired winter cowl workshop paper model
+% 160 stitch pairs, 12 rounds, 3 strips
+% Shiying Dong @2026
+% Compile with pdflatex
+
+% \stitchwidth sets the size of one stitch pair; each strip is up to 54 pairs long
+
+\documentclass[11pt]{article}
+\include{../horseman.sty}
+\usepackage[letterpaper,landscape,left=5mm, right= 5mm,top=10mm,bottom=0mm]{geometry}
+
+
+
+% ---------- colors ----------
+\definecolor{cream}{HTML}{FFFFFF}   % LC, the light yarn
+\definecolor{navy}{HTML}{28344A}    % DC, the dark yarn
+\definecolor{rust}{HTML}{B4552D}    % the edges to join and their labels
+\colorlet{tabgray}{black!7}
+
+\newlength{\stitchwidth}\setlength{\stitchwidth}{4.8mm}   % one stitch pair
+\pagestyle{empty}\setlength{\parindent}{0pt}
+
+% one strip: x counts stitch pairs from the strip's left end, y counts rows down
+\tikzset{strip/.style={x=\stitchwidth,y=-0.714\stitchwidth,line join=round}}
+
+% a label a, b, A or B on a small white patch, so it reads on dark stitches too
+\newcommand{\lab}[2]{\node[fill=white,rounded corners=0.6pt,inner sep=0.9pt,text=rust,font=\sffamily\bfseries\footnotesize] at (#1) {#2};}
+
+% the gray glue tab at the right end of each strip
+\newcommand{\gluetab}[3]{% #1 = strip length in pairs, #2 = rows, #3 = text
+  \filldraw[fill=tabgray,draw=black,line width=0.4pt] (#1,0) rectangle ++(8mm,#2);
+  \node[rotate=-90,font=\sffamily\tiny,text=black!75] at ($(#1,#2*3/4)+(4mm,0)$) {#3};}
+
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{center}
+\begin{minipage}{0.8\textwidth}
+\subsection{The paper model}
+\vspace{2ex}
+Perform steps 1--3 before the workshop. We will do 4--6 during the workshop.
+\vspace{2ex}
+
+\begin{enumerate}
+  \item Cut each strip on its solid outline. Fold on the dashed line with the printed sides out, and glue the blank sides together.
+  \item Glue strip 2 onto the gray tab of strip 1, and so on in order.
+  \item Give the strip one full left-handed turn (counterclockwise as you look along it from strip~1 towards the last strip), then glue the last tab under the start of strip~1 to close the ring.
+  \item The \textcolor{rust}{orange lines} are the two edges to join; their labels \textcolor{rust}{A}, \textcolor{rust}{B}, \textcolor{rust}{a}, \textcolor{rust}{b} are printed inside the strip, on both faces.
+  \item For the locked fold, first give the stretch with \textcolor{rust}{A} on the fold one extra full turn, the same hand as the band's twist, as in the locked-fold diagram.
+  \item Bring edge \textcolor{rust}{B} on the fold against edge \textcolor{rust}{A} on the open side, turning that stretch over: \textcolor{rust}{a} to \textcolor{rust}{a}, \textcolor{rust}{b} to \textcolor{rust}{b}. Tape them together.
+\end{enumerate}
+\end{minipage}
+\end{center}
+% ---------------- strip 1: pairs 160 down to 107 ----------------
+\begin{tikzpicture}[strip]
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\scriptsize] at (0,-1.4) {Strip 1 of 3};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (8,-1.4) {152};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (16,-1.4) {144};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (24,-1.4) {136};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (32,-1.4) {128};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (40,-1.4) {120};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (48,-1.4) {112};
+  \fill[navy] (0,0) rectangle (54,24);
+  \fill[cream] (2,-0) rectangle (7,1) (8,-0) rectangle (9,1) (10,-0) rectangle (15,1) (16,-0) rectangle (17,1) (18,-0) rectangle (19,1);
+  \fill[cream] (3,0.96) rectangle (5,2) (11,0.96) rectangle (13,2);
+  \fill[cream] (2,1.96) rectangle (3,3) (6,1.96) rectangle (7,3) (10,1.96) rectangle (11,3) (14,1.96) rectangle (15,3) (18,1.96) rectangle (19,3) (26,1.96) rectangle (27,3) (34,1.96) rectangle (35,3) (42,1.96) rectangle (43,3) (50,1.96) rectangle (51,3);
+  \fill[cream] (1,2.96) rectangle (4,4) (5,2.96) rectangle (7,4) (9,2.96) rectangle (12,4) (13,2.96) rectangle (15,4) (17,2.96) rectangle (20,4) (25,2.96) rectangle (28,4) (33,2.96) rectangle (36,4) (41,2.96) rectangle (44,4) (49,2.96) rectangle (52,4);
+  \fill[cream] (1,3.96) rectangle (2,5) (3,3.96) rectangle (4,5) (9,3.96) rectangle (10,5) (11,3.96) rectangle (12,5) (17,3.96) rectangle (18,5) (19,3.96) rectangle (20,5) (25,3.96) rectangle (26,5) (27,3.96) rectangle (28,5) (33,3.96) rectangle (34,5) (35,3.96) rectangle (36,5) (41,3.96) rectangle (42,5) (43,3.96) rectangle (44,5) (49,3.96) rectangle (50,5) (51,3.96) rectangle (52,5);
+  \fill[cream] (0,4.96) rectangle (6,6) (8,4.96) rectangle (14,6) (16,4.96) rectangle (22,6) (24,4.96) rectangle (30,6) (32,4.96) rectangle (38,6) (40,4.96) rectangle (46,6) (48,4.96) rectangle (54,6);
+  \fill[cream] (1,5.96) rectangle (4,7) (5,5.96) rectangle (8,7) (9,5.96) rectangle (12,7) (13,5.96) rectangle (16,7) (17,5.96) rectangle (20,7) (21,5.96) rectangle (24,7) (25,5.96) rectangle (28,7) (29,5.96) rectangle (32,7) (33,5.96) rectangle (36,7) (37,5.96) rectangle (40,7) (41,5.96) rectangle (44,7) (45,5.96) rectangle (48,7) (49,5.96) rectangle (52,7) (53,5.96) rectangle (54,7);
+  \fill[cream] (2,6.96) rectangle (4,8) (6,6.96) rectangle (7,8) (10,6.96) rectangle (12,8) (14,6.96) rectangle (15,8) (18,6.96) rectangle (20,8) (22,6.96) rectangle (23,8) (26,6.96) rectangle (28,8) (30,6.96) rectangle (31,8) (34,6.96) rectangle (36,8) (38,6.96) rectangle (39,8) (42,6.96) rectangle (44,8) (46,6.96) rectangle (47,8) (50,6.96) rectangle (52,8);
+  \fill[cream] (2,7.96) rectangle (7,9) (10,7.96) rectangle (15,9) (18,7.96) rectangle (23,9) (26,7.96) rectangle (31,9) (34,7.96) rectangle (39,9) (42,7.96) rectangle (47,9) (50,7.96) rectangle (54,9);
+  \fill[cream] (3,8.96) rectangle (5,10) (11,8.96) rectangle (13,10) (19,8.96) rectangle (21,10) (27,8.96) rectangle (29,10) (35,8.96) rectangle (37,10) (43,8.96) rectangle (45,10) (51,8.96) rectangle (53,10);
+  \fill[cream] (0,11.96) rectangle (54,13);
+  \fill[cream] (0,12.96) rectangle (54,14);
+  \fill[cream] (0,13.96) rectangle (3,15) (5,13.96) rectangle (11,15) (13,13.96) rectangle (19,15) (21,13.96) rectangle (27,15) (29,13.96) rectangle (35,15) (37,13.96) rectangle (43,15) (45,13.96) rectangle (51,15) (53,13.96) rectangle (54,15);
+  \fill[cream] (0,14.96) rectangle (2,16) (7,14.96) rectangle (10,16) (15,14.96) rectangle (18,16) (23,14.96) rectangle (26,16) (31,14.96) rectangle (34,16) (39,14.96) rectangle (42,16) (47,14.96) rectangle (50,16);
+  \fill[cream] (0,15.96) rectangle (2,17) (4,15.96) rectangle (6,17) (7,15.96) rectangle (10,17) (12,15.96) rectangle (14,17) (15,15.96) rectangle (18,17) (20,15.96) rectangle (22,17) (23,15.96) rectangle (26,17) (28,15.96) rectangle (30,17) (31,15.96) rectangle (34,17) (36,15.96) rectangle (38,17) (39,15.96) rectangle (42,17) (44,15.96) rectangle (46,17) (47,15.96) rectangle (50,17) (52,15.96) rectangle (54,17);
+  \fill[cream] (0,16.96) rectangle (1,18) (4,16.96) rectangle (5,18) (8,16.96) rectangle (9,18) (12,16.96) rectangle (13,18) (16,16.96) rectangle (17,18) (20,16.96) rectangle (21,18) (24,16.96) rectangle (25,18) (28,16.96) rectangle (29,18) (32,16.96) rectangle (33,18) (36,16.96) rectangle (37,18) (40,16.96) rectangle (41,18) (44,16.96) rectangle (45,18) (48,16.96) rectangle (49,18) (52,16.96) rectangle (53,18);
+  \fill[cream] (6,17.96) rectangle (8,19) (14,17.96) rectangle (16,19) (22,17.96) rectangle (24,19) (30,17.96) rectangle (32,19) (38,17.96) rectangle (40,19) (46,17.96) rectangle (48,19);
+  \fill[cream] (0,18.96) rectangle (1,20) (2,18.96) rectangle (3,20) (4,18.96) rectangle (9,20) (10,18.96) rectangle (11,20) (12,18.96) rectangle (17,20) (18,18.96) rectangle (19,20) (20,18.96) rectangle (25,20) (26,18.96) rectangle (27,20) (28,18.96) rectangle (33,20) (34,18.96) rectangle (35,20) (36,18.96) rectangle (41,20) (42,18.96) rectangle (43,20) (44,18.96) rectangle (49,20) (50,18.96) rectangle (51,20) (52,18.96) rectangle (54,20);
+  \fill[cream] (0,19.96) rectangle (1,21) (4,19.96) rectangle (5,21) (7,19.96) rectangle (9,21) (12,19.96) rectangle (13,21) (15,19.96) rectangle (17,21) (20,19.96) rectangle (25,21) (28,19.96) rectangle (33,21) (36,19.96) rectangle (41,21) (44,19.96) rectangle (49,21) (52,19.96) rectangle (54,21);
+  \fill[cream] (0,20.96) rectangle (2,22) (3,20.96) rectangle (6,22) (7,20.96) rectangle (10,22) (11,20.96) rectangle (14,22) (15,20.96) rectangle (18,22) (19,20.96) rectangle (26,22) (27,20.96) rectangle (34,22) (35,20.96) rectangle (42,22) (43,20.96) rectangle (50,22) (51,20.96) rectangle (54,22);
+  \fill[cream] (0,21.96) rectangle (3,23) (5,21.96) rectangle (11,23) (13,21.96) rectangle (54,23);
+  \fill[cream] (0,22.96) rectangle (2,24) (7,22.96) rectangle (8,24) (9,22.96) rectangle (10,24) (15,22.96) rectangle (16,24) (17,22.96) rectangle (18,24) (19,22.96) rectangle (54,24);
+  \gluetab{54}{24}{strip 1. glue start of strip 2 here}
+  \draw[line width=0.8pt] (0,0) rectangle (54,24);
+  \draw[line width=0.5pt,dash pattern=on 4pt off 3pt] (0,12) -- ($(54,12)+(8mm,0)$);   % fold line
+  \draw[rust,line width=1.8pt] (0,0) -- (19,0);
+  \lab{1,0.95}{b}
+  \lab{18,0.95}{a}
+  \lab{9.5,0.95}{B}
+  \draw[rust,line width=1.8pt] (0,24) -- (19,24);
+  \lab{1,23.05}{b}
+  \lab{18,23.05}{a}
+  \lab{9.5,23.05}{B}
+\end{tikzpicture}\par\vspace{5mm}
+\newpage
+% ---------------- strip 2: pairs 106 down to 53 ----------------
+\begin{tikzpicture}[strip]
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\scriptsize] at (0,-1.4) {Strip 2 of 3};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (10,-1.4) {96};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (18,-1.4) {88};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (26,-1.4) {80};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (34,-1.4) {72};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (42,-1.4) {64};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (50,-1.4) {56};
+  \fill[navy] (0,0) rectangle (54,24);
+  \fill[cream] (4,1.96) rectangle (5,3) (12,1.96) rectangle (13,3) (20,1.96) rectangle (21,3) (28,1.96) rectangle (29,3) (36,1.96) rectangle (37,3) (44,1.96) rectangle (45,3) (52,1.96) rectangle (53,3);
+  \fill[cream] (3,2.96) rectangle (6,4) (11,2.96) rectangle (14,4) (19,2.96) rectangle (22,4) (27,2.96) rectangle (30,4) (35,2.96) rectangle (38,4) (43,2.96) rectangle (46,4) (51,2.96) rectangle (54,4);
+  \fill[cream] (3,3.96) rectangle (4,5) (5,3.96) rectangle (6,5) (11,3.96) rectangle (12,5) (13,3.96) rectangle (14,5) (19,3.96) rectangle (20,5) (21,3.96) rectangle (22,5) (27,3.96) rectangle (28,5) (29,3.96) rectangle (30,5) (35,3.96) rectangle (36,5) (37,3.96) rectangle (38,5) (43,3.96) rectangle (44,5) (45,3.96) rectangle (46,5) (51,3.96) rectangle (52,5) (53,3.96) rectangle (54,5);
+  \fill[cream] (2,4.96) rectangle (8,6) (10,4.96) rectangle (16,6) (18,4.96) rectangle (24,6) (26,4.96) rectangle (32,6) (34,4.96) rectangle (40,6) (42,4.96) rectangle (48,6) (50,4.96) rectangle (54,6);
+  \fill[cream] (0,5.96) rectangle (2,7) (3,5.96) rectangle (6,7) (7,5.96) rectangle (10,7) (11,5.96) rectangle (14,7) (15,5.96) rectangle (18,7) (19,5.96) rectangle (22,7) (23,5.96) rectangle (26,7) (27,5.96) rectangle (30,7) (31,5.96) rectangle (34,7) (35,5.96) rectangle (38,7) (39,5.96) rectangle (42,7) (43,5.96) rectangle (46,7) (47,5.96) rectangle (50,7) (51,5.96) rectangle (54,7);
+  \fill[cream] (0,6.96) rectangle (1,8) (4,6.96) rectangle (6,8) (8,6.96) rectangle (9,8) (12,6.96) rectangle (14,8) (16,6.96) rectangle (17,8) (20,6.96) rectangle (22,8) (24,6.96) rectangle (25,8) (28,6.96) rectangle (30,8) (32,6.96) rectangle (33,8) (36,6.96) rectangle (38,8) (40,6.96) rectangle (41,8) (44,6.96) rectangle (46,8) (48,6.96) rectangle (49,8) (52,6.96) rectangle (54,8);
+  \fill[cream] (0,7.96) rectangle (1,9) (4,7.96) rectangle (9,9) (12,7.96) rectangle (17,9) (20,7.96) rectangle (25,9) (28,7.96) rectangle (33,9) (34,7.96) rectangle (35,9) (36,7.96) rectangle (41,9) (42,7.96) rectangle (43,9) (44,7.96) rectangle (49,9) (52,7.96) rectangle (54,9);
+  \fill[cream] (5,8.96) rectangle (7,10) (13,8.96) rectangle (15,10) (21,8.96) rectangle (23,10) (29,8.96) rectangle (31,10) (37,8.96) rectangle (39,10) (45,8.96) rectangle (47,10) (53,8.96) rectangle (54,10);
+  \fill[cream] (28,9.96) rectangle (29,11) (32,9.96) rectangle (33,11) (36,9.96) rectangle (37,11) (40,9.96) rectangle (41,11) (44,9.96) rectangle (45,11);
+  \fill[cream] (27,10.96) rectangle (30,12) (31,10.96) rectangle (33,12) (35,10.96) rectangle (38,12) (39,10.96) rectangle (41,12) (43,10.96) rectangle (45,12);
+  \fill[cream] (0,11.96) rectangle (27,13) (30,11.96) rectangle (31,13) (33,11.96) rectangle (35,13) (38,11.96) rectangle (39,13) (41,11.96) rectangle (43,13) (45,11.96) rectangle (54,13);
+  \fill[cream] (0,12.96) rectangle (28,14) (29,12.96) rectangle (32,14) (33,12.96) rectangle (36,14) (37,12.96) rectangle (40,14) (41,12.96) rectangle (44,14) (45,12.96) rectangle (54,14);
+  \fill[cream] (0,13.96) rectangle (5,15) (7,13.96) rectangle (13,15) (15,13.96) rectangle (21,15) (23,13.96) rectangle (29,15) (31,13.96) rectangle (37,15) (39,13.96) rectangle (45,15) (47,13.96) rectangle (53,15);
+  \fill[cream] (1,14.96) rectangle (4,16) (9,14.96) rectangle (12,16) (17,14.96) rectangle (20,16) (25,14.96) rectangle (28,16) (33,14.96) rectangle (34,16) (35,14.96) rectangle (36,16) (41,14.96) rectangle (42,16) (43,14.96) rectangle (44,16) (49,14.96) rectangle (52,16);
+  \fill[cream] (1,15.96) rectangle (4,17) (6,15.96) rectangle (8,17) (9,15.96) rectangle (12,17) (14,15.96) rectangle (16,17) (17,15.96) rectangle (20,17) (22,15.96) rectangle (24,17) (25,15.96) rectangle (28,17) (30,15.96) rectangle (32,17) (33,15.96) rectangle (36,17) (38,15.96) rectangle (40,17) (41,15.96) rectangle (44,17) (46,15.96) rectangle (48,17) (49,15.96) rectangle (52,17);
+  \fill[cream] (2,16.96) rectangle (3,18) (6,16.96) rectangle (7,18) (10,16.96) rectangle (11,18) (14,16.96) rectangle (15,18) (18,16.96) rectangle (19,18) (22,16.96) rectangle (23,18) (26,16.96) rectangle (27,18) (30,16.96) rectangle (31,18) (34,16.96) rectangle (35,18) (38,16.96) rectangle (39,18) (42,16.96) rectangle (43,18) (46,16.96) rectangle (47,18) (50,16.96) rectangle (51,18);
+  \fill[cream] (0,17.96) rectangle (2,19) (8,17.96) rectangle (10,19) (16,17.96) rectangle (18,19) (24,17.96) rectangle (26,19) (32,17.96) rectangle (34,19) (40,17.96) rectangle (42,19) (48,17.96) rectangle (50,19);
+  \fill[cream] (0,18.96) rectangle (3,20) (4,18.96) rectangle (5,20) (6,18.96) rectangle (11,20) (12,18.96) rectangle (13,20) (14,18.96) rectangle (19,20) (20,18.96) rectangle (21,20) (22,18.96) rectangle (27,20) (28,18.96) rectangle (29,20) (30,18.96) rectangle (35,20) (36,18.96) rectangle (37,20) (38,18.96) rectangle (43,20) (44,18.96) rectangle (45,20) (46,18.96) rectangle (51,20) (52,18.96) rectangle (53,20);
+  \fill[cream] (0,19.96) rectangle (3,21) (6,19.96) rectangle (11,21) (14,19.96) rectangle (19,21) (22,19.96) rectangle (27,21) (30,19.96) rectangle (35,21) (38,19.96) rectangle (43,21) (46,19.96) rectangle (51,21);
+  \fill[cream] (0,20.96) rectangle (4,22) (5,20.96) rectangle (12,22) (13,20.96) rectangle (20,22) (21,20.96) rectangle (28,22) (29,20.96) rectangle (36,22) (37,20.96) rectangle (44,22) (45,20.96) rectangle (52,22) (53,20.96) rectangle (54,22);
+  \fill[cream] (0,21.96) rectangle (54,23);
+  \fill[cream] (0,22.96) rectangle (54,24);
+  \gluetab{54}{24}{strip 2. glue start of strip 3 here}
+  \draw[line width=0.8pt] (0,0) rectangle (54,24);
+  \draw[line width=0.5pt,dash pattern=on 4pt off 3pt] (0,12) -- ($(54,12)+(8mm,0)$);   % fold line
+  \draw[rust,line width=1.8pt] (26,12) -- (45,12);
+  \lab{27,11.05}{a}
+  \lab{44,11.05}{b}
+  \lab{35.5,11.05}{A}
+  \draw[rust,line width=1.8pt] (26,12) -- (45,12);
+  \lab{27,12.95}{a}
+  \lab{44,12.95}{b}
+  \lab{35.5,12.95}{A}
+\end{tikzpicture}\par\vspace{5mm}
+% ---------------- strip 3: pairs 52 down to 1 ----------------
+\begin{tikzpicture}[strip]
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\scriptsize] at (0,-1.4) {Strip 3 of 3};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (12,-1.4) {40};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (20,-1.4) {32};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (28,-1.4) {24};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (36,-1.4) {16};
+  \node[anchor=south west,inner sep=0pt,font=\sffamily\tiny,text=black!65] at (44,-1.4) {8};
+  \fill[navy] (0,0) rectangle (52,24);
+  \fill[cream] (6,1.96) rectangle (7,3) (14,1.96) rectangle (15,3) (22,1.96) rectangle (23,3) (30,1.96) rectangle (31,3) (38,1.96) rectangle (39,3) (46,1.96) rectangle (47,3);
+  \fill[cream] (5,2.96) rectangle (8,4) (13,2.96) rectangle (16,4) (21,2.96) rectangle (24,4) (29,2.96) rectangle (32,4) (37,2.96) rectangle (40,4) (45,2.96) rectangle (48,4);
+  \fill[cream] (5,3.96) rectangle (6,5) (7,3.96) rectangle (8,5) (13,3.96) rectangle (14,5) (15,3.96) rectangle (16,5) (21,3.96) rectangle (22,5) (23,3.96) rectangle (24,5) (29,3.96) rectangle (30,5) (31,3.96) rectangle (32,5) (37,3.96) rectangle (38,5) (39,3.96) rectangle (40,5) (45,3.96) rectangle (46,5) (47,3.96) rectangle (48,5);
+  \fill[cream] (0,4.96) rectangle (2,6) (4,4.96) rectangle (10,6) (12,4.96) rectangle (18,6) (20,4.96) rectangle (26,6) (28,4.96) rectangle (34,6) (36,4.96) rectangle (42,6) (44,4.96) rectangle (50,6);
+  \fill[cream] (1,5.96) rectangle (4,7) (5,5.96) rectangle (8,7) (9,5.96) rectangle (12,7) (13,5.96) rectangle (16,7) (17,5.96) rectangle (20,7) (21,5.96) rectangle (24,7) (25,5.96) rectangle (28,7) (29,5.96) rectangle (32,7) (33,5.96) rectangle (36,7) (37,5.96) rectangle (40,7) (41,5.96) rectangle (44,7) (45,5.96) rectangle (48,7) (49,5.96) rectangle (52,7);
+  \fill[cream] (2,6.96) rectangle (3,8) (6,6.96) rectangle (8,8) (10,6.96) rectangle (11,8) (14,6.96) rectangle (16,8) (18,6.96) rectangle (19,8) (22,6.96) rectangle (24,8) (26,6.96) rectangle (27,8) (30,6.96) rectangle (32,8) (34,6.96) rectangle (35,8) (38,6.96) rectangle (40,8) (42,6.96) rectangle (43,8) (46,6.96) rectangle (48,8) (50,6.96) rectangle (51,8);
+  \fill[cream] (0,7.96) rectangle (3,9) (6,7.96) rectangle (11,9) (14,7.96) rectangle (19,9) (22,7.96) rectangle (27,9) (30,7.96) rectangle (35,9) (38,7.96) rectangle (43,9) (46,7.96) rectangle (51,9);
+  \fill[cream] (0,8.96) rectangle (1,10) (7,8.96) rectangle (9,10) (15,8.96) rectangle (17,10) (23,8.96) rectangle (25,10) (31,8.96) rectangle (33,10) (39,8.96) rectangle (41,10) (47,8.96) rectangle (49,10);
+  \fill[cream] (0,11.96) rectangle (52,13);
+  \fill[cream] (0,12.96) rectangle (52,14);
+  \fill[cream] (1,13.96) rectangle (7,15) (9,13.96) rectangle (15,15) (17,13.96) rectangle (23,15) (25,13.96) rectangle (31,15) (33,13.96) rectangle (39,15) (41,13.96) rectangle (47,15) (49,13.96) rectangle (52,15);
+  \fill[cream] (3,14.96) rectangle (6,16) (11,14.96) rectangle (14,16) (19,14.96) rectangle (22,16) (27,14.96) rectangle (30,16) (35,14.96) rectangle (38,16) (43,14.96) rectangle (46,16) (51,14.96) rectangle (52,16);
+  \fill[cream] (0,15.96) rectangle (2,17) (3,15.96) rectangle (6,17) (8,15.96) rectangle (10,17) (11,15.96) rectangle (14,17) (16,15.96) rectangle (18,17) (19,15.96) rectangle (22,17) (24,15.96) rectangle (26,17) (27,15.96) rectangle (30,17) (32,15.96) rectangle (34,17) (35,15.96) rectangle (38,17) (40,15.96) rectangle (42,17) (43,15.96) rectangle (46,17) (48,15.96) rectangle (50,17) (51,15.96) rectangle (52,17);
+  \fill[cream] (0,16.96) rectangle (1,18) (4,16.96) rectangle (5,18) (8,16.96) rectangle (9,18) (12,16.96) rectangle (13,18) (16,16.96) rectangle (17,18) (20,16.96) rectangle (21,18) (24,16.96) rectangle (25,18) (28,16.96) rectangle (29,18) (32,16.96) rectangle (33,18) (36,16.96) rectangle (37,18) (40,16.96) rectangle (41,18) (44,16.96) rectangle (45,18) (48,16.96) rectangle (49,18);
+  \fill[cream] (2,17.96) rectangle (4,19) (10,17.96) rectangle (12,19) (18,17.96) rectangle (20,19) (26,17.96) rectangle (28,19) (34,17.96) rectangle (36,19) (42,17.96) rectangle (44,19) (50,17.96) rectangle (52,19);
+  \fill[cream] (0,18.96) rectangle (5,20) (6,18.96) rectangle (7,20) (8,18.96) rectangle (13,20) (14,18.96) rectangle (15,20) (16,18.96) rectangle (21,20) (22,18.96) rectangle (23,20) (24,18.96) rectangle (29,20) (30,18.96) rectangle (31,20) (32,18.96) rectangle (37,20) (38,18.96) rectangle (39,20) (40,18.96) rectangle (45,20) (46,18.96) rectangle (47,20) (48,18.96) rectangle (52,20);
+  \fill[cream] (0,19.96) rectangle (5,21) (8,19.96) rectangle (13,21) (16,19.96) rectangle (21,21) (24,19.96) rectangle (29,21) (32,19.96) rectangle (37,21) (40,19.96) rectangle (45,21) (48,19.96) rectangle (52,21);
+  \fill[cream] (0,20.96) rectangle (6,22) (7,20.96) rectangle (14,22) (15,20.96) rectangle (22,22) (23,20.96) rectangle (30,22) (31,20.96) rectangle (38,22) (39,20.96) rectangle (46,22) (47,20.96) rectangle (52,22);
+  \fill[cream] (0,21.96) rectangle (52,23);
+  \fill[cream] (0,22.96) rectangle (52,24);
+  \gluetab{52}{24}{strip 3. glue start of strip 1 here}
+  \draw[line width=0.8pt] (0,0) rectangle (52,24);
+  \draw[line width=0.5pt,dash pattern=on 4pt off 3pt] (0,12) -- ($(52,12)+(8mm,0)$);   % fold line
+\end{tikzpicture}\par\vspace{5mm}
+\end{document}

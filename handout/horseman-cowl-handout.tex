@@ -1,0 +1,275 @@
+% Horseman-inspired winter cowl workshop handout
+% Shiying Dong @2026
+% Compile with pdflatex (twice, for the page footer). Keep the figures folder next to this file.
+\documentclass[11pt]{article}
+\include{../horseman.sty}
+\usepackage[letterpaper,top=24mm,bottom=24mm,left=22mm,right=22mm,headheight=14pt,footskip=14mm]{geometry}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[C]{%
+  {\small\scshape\color{rust}%
+   \raisebox{0.75ex}{\pgfornament[width=7.2mm]{2}}%
+   \hspace{0.76em}\thepage\hspace{0.76em}%
+   \raisebox{0.75ex}{\pgfornament[width=7.2mm,symmetry=v]{2}}}%
+}
+\renewcommand{\headrule}{%
+  \nointerlineskip
+  \hbox to \headwidth{\hfill{\color{rust}\vrule width 0.25\headwidth height \headrulewidth depth 0pt}}%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 2.5pt
+    \hbox to \headwidth{\hfill\footnotesize\color{navy!70}\textcopyright\ 2026}\vss}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[R]{\footnotesize\itshape\color{navy!70}\handoutauthor}
+
+\begin{document}
+
+% ---------- title ----------
+\thispagestyle{empty}
+{\centering
+\lightbirdband[0.53mm]{39}\par\vspace{5mm}
+{\fontsize{28}{30}\selectfont\scshape\color{navy} Knit a Punctured Klein Bottle:
+An Escher-Inspired Winter Cowl}\par\vspace{2mm}
+{\large\itshape\color{rust} A workshop in symmetry, topology, and double knitting}\par\vspace{4mm}
+{\scshape\color{navy} \handoutauthor}\quad{\color{rust}$\cdot$}\quad{\color{navy} The National Museum of Mathematics}\quad{\color{rust}$\cdot$}\quad{\color{navy} December 6th, 2026}\par\vspace{4mm}
+\darkbirdband[0.53mm]{39}\par}
+\vspace{4mm}
+
+We make a double-knit band of interlocking birds, folded and grafted into the shape of M.\,C.~Escher's \emph{Horseman}, and a wearable variation. The workshop has three parts: the symmetry of the pattern, the topology of the shape, and the knitting.
+
+\begin{patch}{Before you attend}
+\begin{itemize}
+\item\term{You need to be familiar with double knitting.} The workshop does not teach it from the start. It runs about 90 minutes on Zoom. Knitting along is optional: you can just watch the workshop and then knit your cowl later from these notes.
+
+\item\term{Start playing with the paper model.} Print out the paper model sheet and finish steps 1--3.
+\end{itemize}
+\end{patch}
+
+% =====================================================================
+\section{Symmetry}
+
+\subsection{What to look for in the Horseman}
+In the middle of the piece, every light horseman is surrounded by dark horsemen of the same shape, mirrored and facing the other way. Slide the pattern half a repeat along a line and mirror it across that line, and it lands on itself with the colors swapped. That move is a \term{glide reflection}, and the line is a \term{glide axis}.
+
+\begin{minipage}[c]{0.45\linewidth}
+\centering
+\begin{itemize}
+  \item \textbf{As a flat pattern when only lines are considered} this symmetry is type $pg$.
+  \item \textbf{With both sides of the fabric and colors counted} it is the layer group $p2_111$. The difference is that mirroring becomes turning double knitting over about a glide axis. The layer group language captures the full symmetry.
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/glide-figure.pdf}\par
+{\small\itshape Mirror, glide, and color change.}
+\end{minipage}
+
+
+\subsection{Designing a motif}
+\begin{patch}{You will need}
+Install Inkscape if you can; otherwise, use some grid paper and colored pencils. Download Inkscape at https://inkscape.org.
+\end{patch}
+\begin{enumerate}
+  \item Place three vertices, the points where four shapes will meet. Two of them are one translational period apart, in the horizontal direction. 
+  \item Mark the glide axes: parallel lines, in between the vertices.
+  \item Join the vertices with two zigzag lines that follow the stitch grid.
+  \item Copy every line to its glide image: mirrored across the axis and shifted half a repeat along it.
+  \item Adjust the zigzag lines till the shape is pleasing. Add detailed features inside.
+  \item Once the motif is chosen, repeat it a few times and color the shapes light and dark in turn.
+\end{enumerate}
+
+\subsection{The bird}
+Our motif fills a repeat 8 pairs of stitches wide and 8 rows tall, a full bird with an eye and a wing and four pieces of another bird, which form another bird after repeating.
+
+{\centering\birdfield[4mm]{3}{2}\par}
+
+\subsection{From motif to pattern}
+Draw the middle panel first, where the band is joined to itself. The rest of the band, 3 glide periods wide, then fills in easily: one row of whole birds, with plain background above and below.
+\fig{band.pdf}
+{\centering\small\itshape The whole band, opened out. The dashed lines mark the two stretches that are grafted together.\par}
+
+%\flourish
+% =====================================================================
+\section{Topology}
+
+\subsection{The shape}
+The piece starts as an annulus: a band knitted in the round, joined with one full left-handed twist. A short stretch of the annulus is then turned over and grafted to another stretch, so the band is joined to itself along a middle line with a loop on each side. The result is a Klein bottle with one puncture. It has \term{one edge and one side}.
+
+\subsection{Why the twist}
+The graft joins the outside face of one stretch to the inside face of the other. For the faces to meet, each loop must carry a half turn. The two half turns together are the full twist put in at the cast-on.
+
+\subsection{The paper model}
+\begin{patch}{You will need}
+The printed paper model page, scissors, glue, and tape.
+\end{patch}
+Cut out the strip, and fold it back to back so the paper has both faces. Then twist, fold, and tape it exactly as the knitting will go.
+
+\subsection{Two ways to fold}
+Call the two edges to be grafted $A$ and $B$.
+
+\begin{minipage}[c]{0.5\linewidth}
+\centering
+\begin{itemize}
+  \item \term{Open fold.} Bring $B$ straight up beside $A$. The two loops hang free, as in Escher's print.
+  \item \term{Locked fold.} Before bringing $B$ to $A$, give the lobe of band that carries $B$ one extra full turn. The two strands leading to $B$ now cross twice, each time with the strand rising to the left on top. $B$ faces the same way after the turn as before it, so $A$ and $B$ still meet pair for pair. The extra turn locks the two loops around each other, and the finished piece lies flat with its bands crossing in the middle.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/locked-fold-left-handed.pdf}\par
+{\small\itshape The locked fold, before $A$ and $B$ are joined.}
+\end{minipage}
+
+\vspace{2mm}
+The knitting, the charts and the graft are the same for both folds. The description is for a left-handed twist, as here. For a right-handed twist, everything is mirrored.
+
+%\flourish
+% =====================================================================
+\section{Knitting}
+
+The bird band takes about a day to knit, so each stage is demonstrated on a piece prepared in advance. Cast on along with the demonstration if you like, and finish at home.
+
+\subsection{The bird band at a glance}
+{\centering\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\scshape\color{rust}}l@{\hspace{8mm}}l@{}}
+\arrayrulecolor{rust}\toprule
+stitch pairs around & 160 \\
+rounds & 12 \\
+birds per loop, in the middle, per loop & 8, 2, 8 \\
+\bottomrule
+\end{tabular}\par}
+
+The band is 3 glide periods wide. The joined middle is extended by one pair on each side so the two middle birds are complete, and two stitches there are furthermore changed. Both are already in the charts.
+
+\begin{patch}{YOU WILL NEED}
+\begin{itemize}
+  \item \textbf{Yarn:} two smooth, solid colors with strong contrast, in the same weight. LC is the light color and DC is the dark. Demo uses Malabrigo Rios, a worsted-weight superwash merino yarn, about 30g each color.
+  \item \textbf{Needles:} one circular needle with tips of matching size for knitting. Demo uses US 7 size and 29 in. Another cable (demo uses 36 in) with a cable connector for ribbon cast-on. If using any provisional cast-on, provide tools and materials for it. 
+  \item \textbf{Two short spare needles:} in the same size or smaller, to hold stitches for the graft.
+  \item \textbf{Stitch markers.}
+  \item \textbf{Tapestry needle and scissors.}
+\end{itemize}
+\end{patch}
+
+\subsection{Techniques}
+\term{Ribbon cast-on.} A cast-on method I invented for double knitting in Cat Bordhi's Möbius style. See my YouTube channel. Alternatively, you can use: 
+
+\hspace{2em}\term{Provisional cast-on.} A cast-on worked over waste yarn, so the bottom edge can be unpicked later and its stitches put back on a needle. One method is to crochet a foundation chain with waste yarn and pick up the bumps.
+
+\term{Double knitting.} A reminder, since you should already know it. Stitches come in pairs: an outside stitch and an inside stitch. For each pair, knit the outside stitch in the color the chart shows, then purl the inside stitch in the other color.
+
+\term{Kitchener graft.} A sewn join that imitates a row of knitting, so two sets of live stitches meet with no seam. Here it is worked twice along the same line, once for each layer.
+
+\subsection{Step by step}
+Pair numbers count around the band from the start of the round. Rounds count up from the cast-on.
+\begin{enumerate}
+  \item \textbf{Cast on} 160 pairs with a ribbon or provisional cast-on, all the way round.
+  \item \textbf{Join with one full twist, left-handed.} Before working the first pair, turn the cast-on edge through one full turn, then join.
+  \item \textbf{Rounds 1--2.} Work around following the charts: A for pairs 1 to 61, B for 62 to 80, C for 81 to 141, and D for 142 to 160. Depending on your cast-on method, the way we work is different.
+  
+{\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\scshape\color{rust}}l@{\hspace{5mm}}l@{\hspace{5mm}}p{9cm}@{}}
+\arrayrulecolor{rust}
+\toprule
+Cast-on method & Provisional & Ribbon\\
+\midrule
+Round 1 & Usual & Skip, since it is the ribbon that we cast on.\\
+Round 2 & Usual & Work while fixing the front and back of Round 1.\\
+\bottomrule
+\end{tabular}\par}
+When round 1 is fully done, put a removable marker on pairs 62 and 80, through both their front and back stitches. This marking is highly recommended for the ease of grafting later.
+
+  \item \textbf{Rounds 3--11.} Keep working around from the same charts.
+  
+  \item \textbf{Round 12.} Work pairs 1 to 141 only. Pairs 142 to 160 stay one round short, live, for the graft.
+  \item \textbf{Fold into shape.} With all the stitches still live, lay the piece so that pairs 62 to 80 at Round 1 are next to pairs 142 to 160 at Round 11, while both sides get one half-twist. This gives the original Horseman shape. For the locked fold, give the end at pairs 142 to 160 an extra full turn first. 
+  \item \textbf{Bind off.} (Unpick the provisional cast-on if you used that method.) Put pairs 62 to 80 at Round 1 on a spare needle, and pairs 142 to 160 at Round 11 on another spare needle. Fasten the short spare needle together. Bind off following the rest of the boundary, in this order: Round 1 80--160, 1--62, then Round 12 1--141. Cut enough yarn for grafting and secure the last st on the boundary.
+  \item \textbf{Graft} with Kitchener stitch the 19 pairs. Follow the colors shown in row G of chart C. Weave the ends in between the layers.
+\end{enumerate}
+
+\subsection{Reading the charts}
+\begin{itemize}
+  \item Each rectangle is one stitch pair, drawn in the shape of a real stitch. Light is LC and dark is DC.
+  \item The chart shows the face the knitter sees.
+  \item Read every round from right to left, starting with round 1 at the bottom.
+  \item \textbf{Chart A} is one repeat, 8 pairs wide, used all the way round both loops.
+  \item \textbf{Charts B and C} are the two passes of the middle, with pair numbers along the bottom.
+  \item \textbf{Row G} is the top row of chart C. It is the graft row, which is not knitted. The separate row above it, marked 1, is round 1 of the upper pass. Those are the stitches you graft into, as they look from that side. Hold the two needles together and check that they match before you graft.
+  \item \textbf{The other charts} are the same charts for different ribbon cast-on starting points. 
+\end{itemize}
+
+%\begin{patch}{Trouble spots}
+%\begin{itemize}
+%  \item \textbf{The twist.} A full twist is two half turns. Count them on the cast-on edge before you join, and again after round 1. A wrong twist cannot be fixed later.
+%  %\item \textbf{Open edges.} Where one color runs for many pairs, the two layers are not joined. That is normal inside the fabric, and the bind-off closes the edges.
+%  %\item \textbf{Yarns in the wrong place.} Both yarns go back for the knit and forward for the purl. If a strand shows across a stitch, one yarn was left behind.
+%  %\item \textbf{Tension.} The second stitch of each pair tends to be loose. Snug it up after every purl.
+%  \item \textbf{Losing the graft start.} That is what the marker on pair 44 is for. Do not remove it until the first grafted stitch is made.
+%  \item \textbf{Graft colors.} The grafted row is a pattern row. Change the sewing yarn wherever chart C changes color in row G.
+%\end{itemize}
+%\end{patch}
+
+\clearpage
+\newcommand{\chart}[3]{
+\par
+\begin{minipage}{\linewidth}{\scshape\color{navy}\textbf{chart #1}}\quad{\small #2}\par\vspace{1mm}
+  \centering\includegraphics[#3]{figures/chart-#1.pdf}\end{minipage}
+  \par
+  \vspace{2mm}
+  }
+
+\subsection{The charts, for normal provisional cast-on, or figure-eight ribbon cast-on with starting stitch pair being k-p}
+
+\chart{A}{Loops, repeated. Pairs 1--61 and 81--141: pair $k$ uses column $((k-1) \bmod 8)+1$.}{scale=1.7}
+\chart{B}{Middle, upper pass. Pairs 62--80.}{scale=1.7}
+\chart{C}{Middle, lower pass. Pairs 142--160.}{scale=1.7}
+
+\clearpage
+
+\subsection{The charts for figure-eight ribbon cast-on with starting stitch pair being p-k}
+
+\chart{A-swapped}{Loops, repeated. Pairs 1--61 and 81--141: pair $k$ uses column $((k-1) \bmod 8)+1$.}{scale=1.7}
+\chart{B-swapped}{Middle, upper pass. Pairs 62--80.}{scale=1.7}
+\chart{C-swapped}{Middle, lower pass. Pairs 142--160.}{scale=1.7}
+
+\clearpage
+
+\subsection{The charts for single-needlepoint ribbon cast-on with starting stitch pair being k-p}
+\chart{A-kp}{Loops, repeated. Pairs 1--61 and 81--141: pair $k$ uses column $((k-1) \bmod 8)+1$.}{scale=1.7}
+\chart{B-kp}{Middle, upper pass. Pairs 62--80.}{scale=1.7}
+\chart{C-kp}{Middle, lower pass. Pairs 142--160.}{scale=1.7}
+
+\clearpage
+
+\subsection{The charts for single-needlepoint ribbon cast-on with starting stitch pair being p-k}
+\chart{A-pk}{Loops, repeated. Pairs 1--61 and 81--141: pair $k$ uses column $((k-1) \bmod 8)+1$.}{scale=1.7}
+\chart{B-pk}{Middle, upper pass. Pairs 62--80.}{scale=1.7}
+\chart{C-pk}{Middle, lower pass. Pairs 142--160.}{scale=1.7}
+%
+%\clearpage
+%
+%\subsection{The charts for figure-eight ribbon cast-on with starting stitch pair being p-k}
+%\begin{minipage}{0.38\linewidth}
+%{\scshape\color{navy}\textbf{chart A-swapped}}\quad{\small Loops, repeated. \par Pairs 1--61 and 81--141: \par pair $k$ uses column $((k-1) \bmod 8)+1$.}\par
+%\vspace{1mm}
+%\centering
+%\includegraphics[scale = 1.7]{figures/chart-A-swapped.pdf}
+%\end{minipage}
+%\begin{minipage}{0.6\linewidth}
+%{\scshape\color{navy}\textbf{chart B-swapped}}\quad{\small Middle, upper pass. Pairs 62--80.}\par
+%\vspace{1mm}
+%\centering
+%\includegraphics[scale = 1.7]{figures/chart-B-swapped.pdf}
+%\end{minipage}
+%  \par
+%  \vspace{4mm}
+%%\chart{A}{Loops, repeated. Pairs 1--61 and 81--141: pair $k$ uses column $((k-1) \bmod 8)+1$.}{scale=1.7}
+%%\chart{B}{Middle, upper pass. Pairs 62--80.}{scale=1.7}
+%\chart{C-swapped}{Middle, lower pass. Pairs 142--160.}{scale=1.7}
+
+\vfill
+\begin{center}\footnotesize\color{navy!70}
+\textcopyright\ 2026 \handoutauthor. Licensed under
+\href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}:
+you may share and adapt this handout with credit, for non-commercial purposes.\\
+The \emph{Horseman} is by M.\,C. Escher, \textcopyright\ The M.C. Escher Company B.V.
+\end{center}
+
+\end{document}
