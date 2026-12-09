@@ -11,7 +11,7 @@ Workshop materials by Shiying Dong (Zoom workshop, MoMath, 2026).
 ## Related Videos
 
 - [Ribbon Cast-on for Double Knitting](https://youtu.be/wruKGShI-gM)
-- [How to Work into Ribbon Cast-on](https://youtu.be/6BW0eFtN86E)
+- [How to Work into Ribbon Cast-on](https://youtu.be/mbAyvPSKhSM)
 
 ## Repository contents
 
