@@ -1,4 +1,4 @@
-# The Horseman Band
+# The Cowl Inspired by Escher's Horseman
 
 A double-knitting workshop on symmetry and topology: knit a two-sided band whose bird motif glides along it in the spirit of M.C. Escher's *Horseman* (1946), give it a full twist, then fold and graft it into a shape you can't make from a flat strip.
 
@@ -7,6 +7,11 @@ Workshop materials by Shiying Dong (Zoom workshop, MoMath, 2026).
 ![The finished cowl front](finished-work/front.jpg)
 ![The finished cowl back](finished-work/back.jpg)
 ![The finished band](finished-work/original.jpg)
+
+## Related Videos
+
+- [Ribbon Cast-on for Double Knitting](https://youtu.be/wruKGShI-gM)
+- [How to Work into Ribbon Cast-on](https://youtu.be/6BW0eFtN86E)
 
 ## Repository contents
 
